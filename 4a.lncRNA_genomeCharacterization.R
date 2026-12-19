@@ -6,8 +6,6 @@
    @Output: Annotated lncRNAs
 '''
 ######### LIBRARIES
-
-##### LIBRARIES
 library(Rsamtools)
 library(GenomicAlignments)
 library(GenomicFeatures)
