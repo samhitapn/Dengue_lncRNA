@@ -345,7 +345,7 @@ t %>%
          shape = guide_legend(nrow = 1))
 
 write_xlsx(t,
-           "D:/dengue112_results_stats_New/manuscript/MANUSCRIPT_ALL/Supplementary/Supplementary Table 9.xlsx")
+           "Supplementary Table 9.xlsx")
 
 
 
@@ -356,22 +356,3 @@ write_xlsx(t,
 
 
 
-unique(coexp_filtered[,.(lnc_clusters,mrna_clusters,meanR)]) %>%
-  ggplot(aes(x = lnc_clusters,
-             y = mrna_clusters,
-             fill = meanR)) +
-  geom_tile() +
-  coord_equal()
-
-
-
-lncClCounts <- c(139, 297, 676, 100)
-pcClCounts <- c(14, 19, 38, 35)
-countsAll <- melt.data.table(data.table(outer(lncClCounts, pcClCounts, "*"),
-                                        lncCluster = paste0("lnc ",c(1,2,3,4))),
-                             id.vars = c("lncCluster"))[
-                               ,pcCluster := paste0("pc ",gsub("V","",variable))
-                             ][
-                               ,clusterPair := paste0(lncCluster," x ",pcCluster)
-                             ]
-countsAll
